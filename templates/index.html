@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">IM</span><b>Inventory</b></div>
+      <nav>
+        <button class="nav active" data-page="dashboard">Dashboard</button>
+        <button class="nav" data-page="products">Products</button>
+        <button class="nav" data-page="categories">Categories</button>
+        <button class="nav" data-page="suppliers">Suppliers</button>
+      </nav>
+      <p class="sidebar-note">Tugas 13 &middot; SaaS</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="muted">Inventory Management</span>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+      </header>
+
+      <section id="dashboardPage">
+        <div class="stats">
+          <article class="stat"><span>Total Products</span><strong id="totalProducts">0</strong></article>
+          <article class="stat"><span>Categories</span><strong id="totalCategories">0</strong></article>
+          <article class="stat"><span>Suppliers</span><strong id="totalSuppliers">0</strong></article>
+          <article class="stat"><span>Low Stock</span><strong id="lowStock">0</strong></article>
+        </div>
+        <article class="panel">
+          <div class="panel-head"><h2>Recent Products</h2></div>
+          <div id="recentProducts"></div>
+        </article>
+      </section>
+
+      <section id="dataPage" class="hidden">
+        <article class="panel">
+          <div class="panel-head">
+            <h2 id="tableTitle">Products</h2>
+            <button class="primary" id="addBtn">+ Add New</button>
+          </div>
+          <div class="toolbar"><input id="searchInput" placeholder="Search..."></div>
+          <div id="tableContainer"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="recordDialog">
+    <form id="recordForm">
+      <div class="panel-head">
+        <h2 id="dialogTitle">Add record</h2>
+        <button type="button" class="icon-btn" id="closeDialog">&times;</button>
+      </div>
+      <div id="formFields"></div>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="cancelDialog">Cancel</button>
+        <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
